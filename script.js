@@ -120,12 +120,35 @@ function applyPortfolioContent(content) {
   }
 }
 
-if (window.location.protocol !== "file:") {
-  fetch("./content/portfolio.json", { cache: "no-cache" })
-    .then((response) => {
-      if (!response.ok) throw new Error(`Content request failed (${response.status}).`);
-      return response.json();
-    })
-    .then(applyPortfolioContent)
-    .catch((error) => console.error("Could not load portfolio content; showing the built-in page content.", error));
+async function loadPortfolioContent() {
+  if (window.location.protocol === "file:") return;
+
+  let fallbackContent;
+  try {
+    const response = await fetch("./content/portfolio.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error(`Portfolio fallback request failed (${response.status}).`);
+    fallbackContent = await response.json();
+  } catch (error) {
+    console.error("Could not load the bundled portfolio content.", error);
+    return;
+  }
+
+  try {
+    const config = window.PORTFOLIO_SUPABASE_CONFIG;
+    if (!window.supabase || !config) throw new Error("Supabase client configuration is unavailable.");
+    const client = window.supabase.createClient(config.url, config.publishableKey);
+    const { data, error } = await client
+      .from("portfolio_content")
+      .select("content")
+      .eq("id", 1)
+      .single();
+    if (error) throw error;
+    if (!data || !data.content) throw new Error("The portfolio content row is missing from Supabase.");
+    applyPortfolioContent(data.content);
+  } catch (error) {
+    console.error("Could not load live portfolio data; showing the bundled content instead.", error);
+    applyPortfolioContent(fallbackContent);
+  }
 }
+
+void loadPortfolioContent();

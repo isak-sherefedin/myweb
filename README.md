@@ -1,15 +1,16 @@
 # Isak Sherefedin's portfolio
 
-Static, responsive portfolio with a Git-backed content editor.
+Responsive static portfolio, deployed with Netlify. Public content is read from Supabase; the private editor at `/admin/` uses Supabase Auth and Row Level Security.
 
-## Enable the admin editor
+## Supabase setup
 
-The admin editor uses Decap CMS with Decap Turbo's GitHub backend. Portfolio content stays in `content/portfolio.json`; saved edits are commits to this repository's `main` branch. No GitHub token or database credential is exposed in the public site.
+1. In the Supabase SQL Editor for project `xuhkdtbemazggxotmsbj`, run [`supabase/migrations/20261210000000_portfolio_content.sql`](./supabase/migrations/20261210000000_portfolio_content.sql). It creates the content table, inserts the starter portfolio, grants public read access, and restricts updates to `isaksherefedin@gmail.com`.
+2. In **Authentication → Users**, invite `isaksherefedin@gmail.com` so the admin account exists. The editor sends magic links only to this address and does not allow sign-ups.
+3. In **Authentication → URL Configuration**, set the Site URL to `https://thriving-valkyrie-def91b.netlify.app` and add `https://thriving-valkyrie-def91b.netlify.app/admin/` to the allowed redirect URLs.
+4. The project URL and publishable key are configured in [`supabase-config.js`](./supabase-config.js). The publishable key is intended for browser use; never put a `service_role` or secret key in this repository.
 
-1. Enable GitHub Pages for `isak-sherefedin/myweb` from **Settings → Pages**, deploying `main` from the repository root. The default site URL is `https://isak-sherefedin.github.io/myweb/`.
-2. Sign up at [Decap Turbo](https://turbo.decapcms.org/signup), connect GitHub, and install its GitHub App for the `isak-sherefedin/myweb` repository.
-3. Create a Decap Turbo site with repository `isak-sherefedin/myweb`, branch `main`, config path `admin/config.yml`, and admin interface URL `https://isak-sherefedin.github.io/myweb/admin/`.
-4. Copy the Site ID shown in Decap Turbo and replace `YOUR_DECAP_TURBO_SITE_ID` in `admin/config.yml`. Commit and push that configuration change.
-5. Open `https://isak-sherefedin.github.io/myweb/admin/` and sign in to edit the portfolio. Saved changes are committed to `main` and published by GitHub Pages.
+## Netlify
 
-If you use a custom domain, use its `/admin/` URL as the admin interface URL in Decap Turbo.
+[`netlify.toml`](./netlify.toml) configures this dependency-free static site to publish from the repository root. The existing site is `https://thriving-valkyrie-def91b.netlify.app`. Connect it to `isak-sherefedin/myweb` on branch `main` if it is not already linked; Netlify deploys each push automatically.
+
+After running the SQL and inviting the admin user, sign in at `https://thriving-valkyrie-def91b.netlify.app/admin/`. Supabase RLS allows anyone to read the public portfolio row, but only the configured admin email to edit it.

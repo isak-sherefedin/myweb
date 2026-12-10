@@ -6,54 +6,49 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#0a0a09">
     <title>Portfolio Admin — Isak Sherefedin</title>
-    <style>
-      :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0a0a09; color: #f3f0e9; }
-      * { box-sizing: border-box; }
-      body { min-height: 100vh; display: grid; place-items: center; margin: 0; padding: 24px; }
-      main { width: min(520px, 100%); padding: 32px; border: 1px solid #39352d; background: #11110f; }
-      h1 { margin-top: 0; font-size: 24px; }
-      p { color: #aaa79e; line-height: 1.65; }
-      a { color: #e7c982; }
-      code { color: #e7c982; }
-      [hidden] { display: none !important; }
-    </style>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="./admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../supabase-config.js" defer></script>
+    <script src="./admin.js" defer></script>
   </head>
-  <body>
-    <main id="admin-status" aria-live="polite">
-      <h1>Loading portfolio editor…</h1>
-      <p>The editor will open after its secure backend setup is complete.</p>
-      <p id="setup-message" hidden></p>
-      <p id="setup-help" hidden>See <a href="setup.html">the setup guide</a> to finish connecting the admin editor.</p>
+  <body class="admin-page">
+    <header class="site-header admin-header">
+      <nav class="container admin-nav" aria-label="Admin navigation">
+        <a class="wordmark" href="../" aria-label="Isak Sherefedin portfolio">IS<span>.</span></a>
+        <span class="admin-nav-label mono">PORTFOLIO ADMIN</span>
+        <a class="admin-site-link" href="../">View website <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="container admin-main">
+      <section id="login-panel" class="admin-panel" aria-labelledby="login-heading">
+        <div class="section-kicker mono"><span>01</span> / PRIVATE EDITOR</div>
+        <h1 id="login-heading">Sign in to your portfolio.</h1>
+        <p class="admin-intro">We’ll send a one-time sign-in link to your configured admin email.</p>
+        <p class="configured-email">Admin account: <strong id="admin-email"></strong></p>
+        <button id="send-link" class="button button-gold" type="button" disabled>Send sign-in link <span aria-hidden="true">↗</span></button>
+        <button id="sign-out-login" class="text-button" type="button" hidden>Sign out</button>
+      </section>
+
+      <section id="editor-panel" class="admin-panel" aria-labelledby="editor-heading" hidden>
+        <div class="admin-title-row">
+          <div>
+            <div class="section-kicker mono"><span>01</span> / PRIVATE EDITOR</div>
+            <h1 id="editor-heading">Manage your portfolio.</h1>
+            <p class="admin-intro">Changes save to Supabase and appear on the public portfolio.</p>
+          </div>
+          <button id="sign-out" class="text-button" type="button">Sign out</button>
+        </div>
+        <p id="signed-in-email" class="configured-email"></p>
+        <form id="portfolio-form">
+          <div id="editor-fields"></div>
+          <div class="save-row">
+            <button id="save-content" class="button button-gold" type="submit">Save changes <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+      </section>
+      <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
     </main>
-    <script>
-      fetch("./config.yml", { cache: "no-store" })
-        .then((response) => {
-          if (!response.ok) throw new Error(`CMS configuration request failed (${response.status}).`);
-          return response.text();
-        })
-        .then((config) => {
-          const siteId = config.match(/^\s*turbo_site_id:\s*["']?([^"'\s#]+)/m);
-          if (!siteId || siteId[1] === "YOUR_DECAP_TURBO_SITE_ID") {
-            throw new Error("The admin editor is not connected yet. Follow the setup guide to create your Decap Turbo site and add its Site ID to admin/config.yml.");
-          }
-          const cms = document.createElement("script");
-          cms.src = "https://cdn.jsdelivr.net/npm/decap-cms@3.17.0/dist/decap-cms.js";
-          cms.onerror = () => {
-            const error = new Error("The admin editor could not be loaded. Check your connection and try again.");
-            console.error(error);
-            document.querySelector("#admin-status h1").textContent = "Admin editor unavailable";
-            document.querySelector("#setup-message").textContent = error.message;
-            document.querySelector("#setup-message").hidden = false;
-          };
-          document.body.append(cms);
-        })
-        .catch((error) => {
-          console.error(error);
-          document.querySelector("#admin-status h1").textContent = "Admin setup needed";
-          document.querySelector("#setup-message").textContent = error.message;
-          document.querySelector("#setup-message").hidden = false;
-          document.querySelector("#setup-help").hidden = false;
-        });
-    </script>
   </body>
 </html>
