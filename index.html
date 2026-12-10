@@ -1,112 +1,178 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Isak Sherefedin Mohammed — Software Engineer Portfolio">
-  <title>Isak Sherefedin | Software Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="brand" href="#home">Isak <span>Sherefedin</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-      <nav id="navMenu">
-        <a class="active" href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0a09">
+    <meta name="description" content="Isak Sherefedin is a professional full-stack developer building thoughtful digital products from idea to launch.">
+    <title>Isak Sherefedin — Full-stack developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <nav class="nav-shell container" aria-label="Main navigation">
+        <a class="wordmark" href="#top" aria-label="Isak Sherefedin, home">IS<span>.</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+        <div class="nav-links" id="primary-navigation">
+          <a href="#about">About</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#work">What I build</a>
+          <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+        </div>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <section id="home" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow">Hello, I'm</p>
-          <h1>Isak <span>Sherefedin</span></h1>
-          <h2>Software Engineer</h2>
-          <p class="lead">I build simple and useful web applications. I love coding, learning new technologies and turning ideas into real projects.</p>
-          <div class="buttons">
-            <a class="btn primary" href="#projects">⌘&nbsp; View My Projects</a>
-            <a class="btn secondary" href="#contact">✉&nbsp; Contact Me</a>
+    <main id="main">
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="status-dot"></span> FULL-STACK DEVELOPER <span class="eyebrow-divider">/</span> OPEN TO OPPORTUNITIES</div>
+          <h1 id="hero-title">I build digital<br>experiences that<br><span class="gold-text">move things forward.</span></h1>
+          <p class="hero-intro">I’m Isak Sherefedin — a professional full-stack developer turning complex ideas into thoughtful, reliable products for the web.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#work">Explore my approach <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-footnote"><span class="mono">01 — 04</span><span>From first sketch to final deploy.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Abstract gold orbital illustration" role="img">
+          <div class="art-glow"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="orbit-core"><span>IS</span></div>
+          <span class="orbit-label label-top mono">IDEA</span>
+          <span class="orbit-label label-right mono">BUILD</span>
+          <span class="orbit-label label-bottom mono">SHIP</span>
+          <span class="orbit-label label-left mono">REFINE</span>
+          <span class="art-index mono">FIG. 01 — THE PROCESS</span>
+        </div>
+        <a class="scroll-cue mono" href="#about"><span></span> SCROLL TO EXPLORE</a>
+      </section>
+
+      <section class="intro-strip" aria-label="Development philosophy">
+        <div class="container strip-inner">
+          <span>THOUGHTFUL BY DESIGN</span><i></i><span>BUILT TO SCALE</span><i></i><span>MADE FOR PEOPLE</span>
+        </div>
+      </section>
+
+      <section class="section container about-section" id="about">
+        <div class="section-kicker mono"><span>01</span> / A LITTLE ABOUT ME</div>
+        <div class="about-grid">
+          <h2>Good software<br>should feel <span class="gold-text">effortless.</span></h2>
+          <div class="about-copy">
+            <p class="lead">The best digital products make hard things feel simple.</p>
+            <p>I work across the full stack to bring that feeling to life — shaping intuitive interfaces, building dependable systems, and connecting the details into one seamless experience.</p>
+            <p>Curious by nature and thoughtful in my craft, I care about how a product works just as much as how it feels to use.</p>
+            <a class="inline-link" href="#expertise">A closer look at my expertise <span aria-hidden="true">↗</span></a>
           </div>
         </div>
+      </section>
 
-        <div class="hero-side">
-          <img class="profile" src="assets/profile.jpg" alt="Profile portrait">
-          <div class="socials">
-            <a href="https://github.com/isaksherefedin" target="_blank" rel="noopener">◉ <span>GitHub</span></a>
-            <a href="https://www.linkedin.com/in/isak-sherefedin-a12596321" target="_blank" rel="noopener">in <span>LinkedIn</span></a>
-            <a href="https://x.com/SherefudinEsak" target="_blank" rel="noopener">𝕏 <span>Twitter (X)</span></a>
-            <a href="https://instagram.com/isak_me1" target="_blank" rel="noopener">◎ <span>Instagram</span></a>
+      <section class="section expertise-section" id="expertise">
+        <div class="container">
+          <div class="section-kicker mono"><span>02</span> / HOW I WORK</div>
+          <div class="expertise-heading">
+            <h2>End-to-end thinking.<br><span class="muted-heading">Detail-led delivery.</span></h2>
+            <p>One connected process, from the first conversation to the first real user.</p>
+          </div>
+          <div class="expertise-grid">
+            <article class="expertise-card">
+              <span class="card-number mono">01</span>
+              <div class="line-icon" aria-hidden="true">⌘</div>
+              <h3>Frontend engineering</h3>
+              <p>Responsive, accessible interfaces with considered interactions and a strong eye for the details people notice.</p>
+              <div class="tag-list"><span>Responsive UI</span><span>Accessibility</span><span>Interaction design</span></div>
+            </article>
+            <article class="expertise-card">
+              <span class="card-number mono">02</span>
+              <div class="line-icon icon-server" aria-hidden="true">▤</div>
+              <h3>Backend &amp; APIs</h3>
+              <p>Well-structured application logic, useful APIs, and data models designed to support real product needs.</p>
+              <div class="tag-list"><span>API design</span><span>Data modeling</span><span>Integrations</span></div>
+            </article>
+            <article class="expertise-card">
+              <span class="card-number mono">03</span>
+              <div class="line-icon icon-brackets" aria-hidden="true">&lt;/&gt;</div>
+              <h3>Product delivery</h3>
+              <p>A practical, collaborative approach to taking an idea through implementation, testing, and launch.</p>
+              <div class="tag-list"><span>Problem solving</span><span>Testing</span><span>Deployment</span></div>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="about" class="section about-section">
-      <div class="container about-grid">
-        <div>
-          <h2 class="section-title"><span class="icon">♙</span> About Me</h2>
-          <p>I'm Isak Sherefedin Mohammed, a Software Engineer from Ethiopia. I graduated from university with a degree in Software Engineering. I enjoy building web applications, solving problems and continuously improving my skills in technology.</p>
+      <section class="section container work-section" id="work">
+        <div class="section-kicker mono"><span>03</span> / WHAT I BUILD</div>
+        <div class="work-heading">
+          <div>
+            <h2>Ideas, meet <span class="gold-text">execution.</span></h2>
+            <p class="section-subtitle">A few kinds of products I love bringing to life.</p>
+          </div>
+          <span class="mono work-note">CAPABILITIES — NOT CLIENT CASE STUDIES</span>
         </div>
-        <div class="facts">
-          <div class="fact"><span class="fact-icon">🎓</span><div><b>Education</b><small>B.Sc. in Software Engineering</small></div></div>
-          <div class="fact"><span class="fact-icon">⌖</span><div><b>Location</b><small>Ethiopia</small></div></div>
-          <div class="fact"><span class="fact-icon">&lt;/&gt;</span><div><b>Interests</b><small>Web Development, Programming, Technology, Quran</small></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section projects-section">
-      <div class="container">
-        <div class="section-heading">
-          <h2 class="section-title"><span class="icon">&lt;/&gt;</span> My Projects</h2>
-          <a href="https://github.com/isaksherefedin" target="_blank" rel="noopener">View All Projects →</a>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <div class="mock portfolio-mock"><strong>Isak Sherefedin</strong><span>My Portfolio</span><div></div></div>
-            <h3>Personal Portfolio</h3>
-            <p>A simple and responsive portfolio website built with HTML and CSS.</p>
-            <div class="tags"><span>HTML</span><span>CSS</span></div>
+        <div class="project-grid">
+          <article class="project-card project-large">
+            <div class="project-art commerce-art" aria-hidden="true">
+              <div class="browser-bar"><i></i><i></i><i></i><span>atelier.store</span></div>
+              <div class="commerce-preview">
+                <div class="preview-copy"><span>THE EVERYDAY EDIT</span><b>Less, but<br>better.</b><i>Explore the collection ↗</i></div>
+                <div class="product-shape"><div></div></div>
+              </div>
+              <span class="art-caption mono">COMMERCE / CONCEPT</span>
+            </div>
+            <div class="project-info"><div><h3>Commerce, made human.</h3><p>A considered storefront experience, from discovery to checkout.</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-tags"><span>Product design</span><span>Frontend</span><span>Commerce</span></div>
           </article>
-          <article class="card">
-            <div class="mock todo-mock"><strong>To-Do List</strong><span>☐ Learn SQL</span><span>☐ Build project</span><span>☐ Study</span></div>
-            <h3>To-Do List App</h3>
-            <p>A simple To-Do list application with local storage, built using JavaScript.</p>
-            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <article class="project-card">
+            <div class="project-art dashboard-art" aria-hidden="true">
+              <div class="dash-top"><span>OVERVIEW</span><span>•••</span></div>
+              <div class="dash-total"><i>MONTHLY REVENUE</i><b>$48,290</b><em>↗ 12.8%</em></div>
+              <div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="chart-labels"><span>JAN</span><span>MAR</span><span>MAY</span><span>JUL</span><span>SEP</span><span>NOV</span></div>
+              <span class="art-caption mono">ANALYTICS / CONCEPT</span>
+            </div>
+            <div class="project-info"><div><h3>Data with direction.</h3><p>A clear, useful dashboard that turns information into action.</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-tags"><span>Data visualization</span><span>Full stack</span></div>
           </article>
-          <article class="card">
-            <div class="mock weather-mock"><strong>Addis Ababa</strong><b>☁️<br>22°C</b><span>Weather</span></div>
-            <h3>Weather App</h3>
-            <p>A weather application that shows current weather using an API.</p>
-            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <article class="project-card">
+            <div class="project-art workspace-art" aria-hidden="true">
+              <div class="workspace-window">
+                <div class="workspace-sidebar"><b>◈</b><i></i><i></i><i></i><i></i></div>
+                <div class="workspace-main"><span>YOUR WORKSPACE</span><b>Good morning.</b><div class="workspace-tile"><i></i><i></i><i></i></div><div class="workspace-row"><i></i><b></b></div><div class="workspace-row short"><i></i><b></b></div></div>
+              </div>
+              <span class="art-caption mono">SAAS / CONCEPT</span>
+            </div>
+            <div class="project-info"><div><h3>Workflows that flow.</h3><p>A focused SaaS workspace built around the way teams actually work.</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-tags"><span>SaaS</span><span>Product thinking</span><span>APIs</span></div>
           </article>
         </div>
-      </div>
-    </section>
+        <p class="work-disclaimer mono">VISUAL EXPLORATIONS — SHARED TO SHOW THE KIND OF PROBLEMS I CAN SOLVE.</p>
+      </section>
 
-    <section id="contact" class="contact-section">
-      <div class="container contact-grid">
-        <div>
-          <h2 class="section-title"><span class="icon">✉</span> Contact Me</h2>
-          <p>Feel free to reach out if you have any questions or opportunities.</p>
+      <section class="cta-band" id="contact">
+        <div class="container cta-inner">
+          <div class="section-kicker mono"><span>04</span> / YOUR NEXT IDEA</div>
+          <div class="cta-content">
+            <h2>Let's make something<br><span class="gold-text">worth using.</span></h2>
+            <div class="cta-side">
+              <p>Have an idea, a product to improve, or a tricky problem to untangle? I’d love to hear what you’re working on.</p>
+              <a class="button button-gold contact-button" href="mailto:isaksherefedin@gmail.com?subject=Let's%20talk%20about%20a%20project">Start a conversation <span aria-hidden="true">↗</span></a>
+              <span class="contact-note">Opens your email app with a project inquiry draft.</span>
+            </div>
+          </div>
+          <div class="cta-bottom"><span class="mono">ISAK SHEREFEDIN</span><span>Building with intention, always.</span><a class="back-top mono" href="#top">BACK TO TOP ↑</a></div>
         </div>
-        <a href="mailto:isaksherefedin@gmail.com">✉&nbsp; isaksherefedin@gmail.com</a>
-        <a href="tel:+251978902545">☎&nbsp; +251 978 902545</a>
-        <span>⌖&nbsp; Ethiopia</span>
-      </div>
-    </section>
-  </main>
-
-  <footer>© 2026 Isak Sherefedin. All rights reserved.</footer>
-  <script src="script.js"></script>
-</body>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner"><span>© <span id="year"></span> Isak Sherefedin</span><span>Designed &amp; built with intention.</span><a class="mono github-link" href="https://github.com/isak-sherefedin" target="_blank" rel="noopener noreferrer" aria-label="Visit Isak Sherefedin on GitHub">GITHUB ↗</a></div>
+    </footer>
+  </body>
 </html>

@@ -1,13 +1,22 @@
-const menuBtn=document.getElementById('menuBtn');
-const navMenu=document.getElementById('navMenu');
-menuBtn.addEventListener('click',()=>navMenu.classList.toggle('open'));
-document.querySelectorAll('#navMenu a').forEach(a=>a.addEventListener('click',()=>navMenu.classList.remove('open')));
+const menuToggle = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#primary-navigation");
 
-const sections=[...document.querySelectorAll('main section[id]')];
-const links=[...document.querySelectorAll('nav a')];
-window.addEventListener('scroll',()=>{
-  const y=window.scrollY+120;
-  let current='home';
-  sections.forEach(s=>{if(y>=s.offsetTop) current=s.id});
-  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));
-});
+if (menuToggle && navigation) {
+  menuToggle.addEventListener("click", () => {
+    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+    menuToggle.setAttribute("aria-label", isExpanded ? "Open menu" : "Close menu");
+    navigation.classList.toggle("is-open", !isExpanded);
+  });
+
+  navigation.addEventListener("click", (event) => {
+    if (event.target instanceof HTMLAnchorElement) {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open menu");
+      navigation.classList.remove("is-open");
+    }
+  });
+}
+
+const year = document.querySelector("#year");
+if (year) year.textContent = String(new Date().getFullYear());
